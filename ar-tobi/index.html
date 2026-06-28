@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>AR Tobu! 🤖 ロボットと縄跳び</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- MediaPipe Pose -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- スタートオーバーレイ -->
+    <div id="start-overlay">
+        <h1>AR Tobu! 🤖</h1>
+        <p>ロボットと縄跳びしよう！</p>
+        <div class="wave-icon">👋</div>
+        <p style="margin-top: 30px; font-size: 16px; opacity: 0.8;">
+            両手を頭上に挙げてスタート
+        </p>
+    </div>
+
+    <!-- UI 要素 -->
+    <div id="ui">
+        <div id="score">0</div>
+        <div id="combo">x1</div>
+        <div id="lives">❤️❤️❤️</div>
+        <div id="message">手を振ってスタート</div>
+        <div id="mode-indicator">🎭 デモモード</div>
+        
+        <!-- ゲームモード選択 -->
+        <div id="mode-select">
+            <button id="btn-mode-rope" class="mode-btn">🪢 縄跳び</button>
+            <button id="btn-mode-fireball" class="mode-btn">🔥 火の玉</button>
+        </div>
+        
+        <!-- スタートボタン -->
+        <button id="btn-start">▶️ スタート</button>
+        
+        <!-- ボタンコントロール -->
+        <div id="controls">
+            <button id="btn-left">⬅️</button>
+            <button id="btn-jump">⬆️</button>
+            <button id="btn-right">➡️</button>
+        </div>
+    </div>
+    
+    <!-- キャンバス（Three.js が自動生成） -->
+    
+    <!-- デバッグ情報（開発中のみ） -->
+    <div id="debug" style="display:none;"></div>
+    
+    <!-- カメラ映像表示 -->
+    <video id="camera-feed" class="hidden" autoplay playsinline></video>
+    
+    <!-- スクリプト -->
+    <script src="js/utils.js"></script>
+    <script src="js/ar.js"></script>
+    <script src="js/pose.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
